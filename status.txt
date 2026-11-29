@@ -1,0 +1,40 @@
+00:10:15 budget: core 4748, graphql 5000, queue 0, busy 0/16
+00:10:15 budget pace: 8 calls/min, 31 min to reset, slots allowed 16
+00:10:30 budget: core 4747, graphql 5000, queue 0, busy 0/16
+00:10:30 budget pace: 4 calls/min, 31 min to reset, slots allowed 16
+00:10:45 budget: core 4746, graphql 5000, queue 0, busy 0/16
+00:10:45 budget pace: 4 calls/min, 30 min to reset, slots allowed 16
+00:11:01 budget: core 4742, graphql 5000, queue 0, busy 0/16
+00:11:01 budget pace: 15 calls/min, 30 min to reset, slots allowed 16
+00:11:15 budget: core 4739, graphql 5000, queue 0, busy 0/16
+00:11:15 budget pace: 12 calls/min, 30 min to reset, slots allowed 16
+00:11:31 budget: core 4738, graphql 5000, queue 0, busy 0/16
+00:11:31 budget pace: 3 calls/min, 30 min to reset, slots allowed 16
+00:11:45 budget: core 4736, graphql 5000, queue 0, busy 0/16
+00:11:45 budget pace: 8 calls/min, 29 min to reset, slots allowed 16
+00:12:01 budget: core 4735, graphql 5000, queue 0, busy 0/16
+00:12:01 budget pace: 3 calls/min, 29 min to reset, slots allowed 16
+00:12:15 budget: core 4734, graphql 5000, queue 0, busy 0/16
+00:12:15 budget pace: 4 calls/min, 29 min to reset, slots allowed 16
+00:12:31 budget: core 4733, graphql 5000, queue 0, busy 0/16
+00:12:31 budget pace: 3 calls/min, 29 min to reset, slots allowed 16
+00:12:45 budget: core 4732, graphql 5000, queue 0, busy 0/16
+00:12:45 budget pace: 4 calls/min, 28 min to reset, slots allowed 16
+00:13:01 budget: core 4731, graphql 5000, queue 0, busy 0/16
+00:13:01 budget pace: 3 calls/min, 28 min to reset, slots allowed 16
+00:13:15 budget: core 4730, graphql 5000, queue 0, busy 0/16
+00:13:15 budget pace: 4 calls/min, 28 min to reset, slots allowed 16
+00:13:31 budget: core 4728, graphql 5000, queue 0, busy 0/16
+00:13:31 budget pace: 7 calls/min, 28 min to reset, slots allowed 16
+00:13:45 budget: core 4727, graphql 5000, queue 0, busy 0/16
+00:13:45 budget pace: 4 calls/min, 27 min to reset, slots allowed 16
+00:14:01 budget: core 4726, graphql 5000, queue 0, busy 0/16
+00:14:01 budget pace: 3 calls/min, 27 min to reset, slots allowed 16
+00:14:15 budget: core 4725, graphql 5000, queue 0, busy 0/16
+00:14:15 budget pace: 4 calls/min, 27 min to reset, slots allowed 16
+00:14:31 budget: core 4724, graphql 5000, queue 0, busy 0/16
+00:14:31 budget pace: 3 calls/min, 27 min to reset, slots allowed 16
+00:14:45 budget: core 4723, graphql 5000, queue 0, busy 0/16
+00:14:45 budget pace: 4 calls/min, 26 min to reset, slots allowed 16
+00:15:01 budget: core 4689, graphql 5000, queue 0, busy 0/16
+00:15:01 budget pace: 127 calls/min, 26 min to reset, slots allowed 16
