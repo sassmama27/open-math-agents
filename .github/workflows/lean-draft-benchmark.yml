@@ -1,0 +1,42 @@
+name: Lean draft benchmark
+on:
+  push:
+    branches: [pr36141-sieve-draft]
+    paths: ['benchmarks/**', '.github/workflows/lean-draft-benchmark.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up pinned Lean and Mathlib
+        run: |
+          pin=$(python3 -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          git init -q "$RUNNER_TEMP/fc"
+          git -C "$RUNNER_TEMP/fc" fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$pin"
+          git -C "$RUNNER_TEMP/fc" checkout -q FETCH_HEAD
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          cd "$RUNNER_TEMP/fc"
+          "$HOME/.elan/bin/lake" exe cache get
+          "$HOME/.elan/bin/lake" env lean --version
+      - name: Measure baseline and dependency block
+        run: |
+          cd "$RUNNER_TEMP/fc"
+          for trial in 1 2 3; do
+            for file in TargetScalarPrefix.lean benchmarks/Prime36141DependencyBlock.lean; do
+              log="$RUNNER_TEMP/lean-bench.log"
+              echo "Trial $trial: $file"
+              if /usr/bin/time -f 'wall_seconds=%e peak_rss_kib=%M' \
+                timeout 600 "$HOME/.elan/bin/lake" env lean "$GITHUB_WORKSPACE/$file" >"$log" 2>&1; then
+                grep '^wall_seconds=' "$log"
+              else
+                tail -30 "$log"
+                exit 1
+              fi
+            done
+          done
