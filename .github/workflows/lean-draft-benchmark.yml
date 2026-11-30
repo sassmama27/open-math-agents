@@ -44,5 +44,5 @@ jobs:
               exit 1
             fi
           }
-          measure Compact100000
+          measure CompactArray100000
           SH
