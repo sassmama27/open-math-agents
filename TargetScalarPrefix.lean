@@ -348,7 +348,7 @@ private theorem large_lookup {n p i : Nat} {large small : Array Nat}
   split
   · rename_i h
     have hgt : i < i*p := by nlinarith
-    rw [hl _ (by omega) h, ite_eq_right (by omega)]
+    rw [hl _ (by omega) h, if_neg (by omega)]
   · rename_i h
     exact hs _ (small_quotient_index (by omega))
 
@@ -360,7 +360,7 @@ private theorem large_write {n p i : Nat} {large small : Array Nat}
     largeReads (large.set! i (large[i]! -
       ((if i*p ≤ n.sqrt then large[i*p]! else small[n/(i*p)]!) - old (p-1))))
       old n p (i+1) := by
-  rw [large_lookup hp hi hl hs, hl i hi hir, ite_eq_right (Nat.lt_irrefl i)]
+  rw [large_lookup hp hi hl hs, hl i hi hir, if_neg (Nat.lt_irrefl i)]
   intro j hj hjr
   have hi' : i < large.size := by omega
   have hj' : j < large.size := by omega
@@ -379,7 +379,7 @@ private theorem small_write {root p v : Nat} {a : Array Nat}
     (hlen : root < a.size) (hs : smallReads a old root p v) :
     smallReads (a.set! v (a[v]! - (a[v/p]! - old (p-1)))) old root p (v-1) := by
   have hd : v/p < v := Nat.div_lt_self hv (by omega)
-  rw [hs v hr, ite_eq_right (Nat.lt_irrefl v), hs (v/p) (by omega), ite_eq_right (by omega)]
+  rw [hs v hr, if_neg (Nat.lt_irrefl v), hs (v/p) (by omega), if_neg (by omega)]
   intro j hj
   have hv' : v < a.size := by omega
   have hj' : j < a.size := by omega
@@ -570,8 +570,8 @@ private theorem advance_spec {n t : Nat} {a : Tables}
   · rename_i disabled
     have np : ¬ (t+2).Prime := fun hpr => disabled (guard.mpr hpr)
     exact ⟨h.smallSize, h.largeSize,
-      fun v hv => by simpa only [stageCount, np, false_and, ite_false] using h.smallAt v hv,
-      fun i hi hir => by simpa only [stageCount, np, false_and, ite_false] using h.largeAt i hi hir⟩
+      fun v hv => by simpa only [stageCount, np, false_and, if_false] using h.smallAt v hv,
+      fun i hi hir => by simpa only [stageCount, np, false_and, if_false] using h.largeAt i hi hir⟩
 
 private theorem stages_spec (n t : Nat) (ht : t ≤ n.sqrt-1) :
     Represents n t (stages n t) := by
