@@ -127,7 +127,9 @@ private theorem verifySound (target : CountFact) (rows : List CountRow) (known :
     have h : f.stage = target.stage ∧ f.bound = target.bound ∧ f.count = target.count :=
       of_decide_eq_true ok
     have hv : stageCount f.stage f.bound = f.count := lookupValid known valid 0
-    exact h.1 ▸ h.2.1 ▸ h.2.2 ▸ hv
+    change stageCount target.stage target.bound = target.count
+    rw [← h.1, ← h.2.1, ← h.2.2]
+    exact hv
   | cons row rows ih =>
     simp only [verifyCounts, Bool.and_eq_true] at ok
     exact ih _ (pushValid known _ valid (rowSound known row valid ok.1)) ok.2
