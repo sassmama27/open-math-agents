@@ -25,7 +25,7 @@ jobs:
           "$HOME/.elan/bin/lake" exe cache get
           "$HOME/.elan/bin/lake" env lean --version
 
-      - name: Time the 256-entry single-file proof
+      - name: Time the 32-output dependency proof
         run: |
           cd "$RUNNER_TEMP/fc"
           "$HOME/.elan/bin/lake" env bash -eu <<'SH'
@@ -44,5 +44,5 @@ jobs:
               exit 1
             fi
           }
-          measure BlockSingle256
+          measure BlockDAG32
           SH
