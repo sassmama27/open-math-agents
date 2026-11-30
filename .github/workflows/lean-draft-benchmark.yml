@@ -25,7 +25,7 @@ jobs:
           "$HOME/.elan/bin/lake" exe cache get
           "$HOME/.elan/bin/lake" env lean --version
 
-      - name: Time the 32-output dependency proof
+      - name: Check compact skip certificate
         run: |
           cd "$RUNNER_TEMP/fc"
           "$HOME/.elan/bin/lake" env bash -eu <<'SH'
@@ -44,5 +44,6 @@ jobs:
               exit 1
             fi
           }
-          measure BlockDAG32
+          measure BlockInputs -o "$bench/BlockInputs.olean"
+          measure BlockSkipVerifier
           SH
