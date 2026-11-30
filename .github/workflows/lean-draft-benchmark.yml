@@ -35,7 +35,7 @@ jobs:
                 timeout 600 "$HOME/.elan/bin/lake" env lean "$GITHUB_WORKSPACE/$file" >"$log" 2>&1; then
                 grep '^wall_seconds=' "$log"
               else
-                tail -30 "$log"
+                grep -m 20 -E "error|wall_seconds" "$log"
                 exit 1
               fi
             done
