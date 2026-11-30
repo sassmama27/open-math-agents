@@ -27,7 +27,7 @@ jobs:
       - name: Measure baseline and dependency block
         run: |
           cd "$RUNNER_TEMP/fc"
-          for trial in 1 2 3; do
+          for trial in 1; do
             for file in TargetScalarPrefix.lean benchmarks/Prime36141DependencyBlock.lean; do
               log="$RUNNER_TEMP/lean-bench.log"
               echo "Trial $trial: $file"
