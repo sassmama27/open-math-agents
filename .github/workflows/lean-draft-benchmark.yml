@@ -24,19 +24,27 @@ jobs:
           cd "$RUNNER_TEMP/fc"
           "$HOME/.elan/bin/lake" exe cache get
           "$HOME/.elan/bin/lake" env lean --version
-      - name: Measure baseline and dependency block
+
+      - name: Compile saved inputs and time the block
         run: |
           cd "$RUNNER_TEMP/fc"
-          for trial in 1; do
-            for file in TargetScalarPrefix.lean benchmarks/Prime36141DependencyBlock.lean; do
-              log="$RUNNER_TEMP/lean-bench.log"
-              echo "Trial $trial: $file"
-              if /usr/bin/time -f 'wall_seconds=%e peak_rss_kib=%M' \
-                timeout 600 "$HOME/.elan/bin/lake" env lean "$GITHUB_WORKSPACE/$file" >"$log" 2>&1; then
-                grep '^wall_seconds=' "$log"
-              else
-                grep -m 20 -E "error|wall_seconds" "$log"
-                exit 1
-              fi
-            done
-          done
+          "$HOME/.elan/bin/lake" env bash -eu <<'SH'
+          bench="$GITHUB_WORKSPACE/benchmarks"
+          export LEAN_PATH="$bench:${LEAN_PATH:-}"
+          measure() {
+            file=$1
+            log="$RUNNER_TEMP/$file.log"
+            echo "Checking $file"
+            if /usr/bin/time -f 'wall_seconds=%e peak_rss_kib=%M' \
+              timeout 300 lean --root="$bench" "${@:2}" "$bench/$file.lean" >"$log" 2>&1; then
+              grep -E 'wall_seconds=|depends on axioms' "$log"
+              if grep -q sorryAx "$log"; then exit 1; fi
+            else
+              grep -m 20 -E 'error|wall_seconds' "$log" || tail -30 "$log"
+              exit 1
+            fi
+          }
+          measure BlockInputs -o "$bench/BlockInputs.olean"
+          measure BlockBaseline
+          measure BlockReuse
+          SH
