@@ -25,7 +25,7 @@ jobs:
           "$HOME/.elan/bin/lake" exe cache get
           "$HOME/.elan/bin/lake" env lean --version
 
-      - name: Audit the verifier and check 32 certificate rows
+      - name: Audit the verifier and check 256 certificate rows
         run: |
           cd "$RUNNER_TEMP/fc"
           "$HOME/.elan/bin/lake" env bash -eu <<'SH'
@@ -45,5 +45,5 @@ jobs:
             fi
           }
           measure CompactVerifierOnly
-          measure CompactVerifierPrefix
+          measure CompactVerifierPrefix256
           SH
